@@ -27,6 +27,7 @@
     color: var(--black);
   }
 
+  /* ─── LAYOUT ─────────────────────────────────────── */
   .screen {
     width: 1080px;
     height: 1920px;
@@ -46,6 +47,11 @@
     align-items: center;
     gap: 24px;
     margin-bottom: 28px;
+  }
+
+  .header-logo {
+    height: 64px;
+    width: auto;
   }
 
   .header-wordmark {
@@ -206,6 +212,7 @@
     color: var(--blue-primary);
   }
 
+
   /* ─── NO CLINIC ──────────────────────────────────── */
   .no-clinic {
     flex: 1;
@@ -330,659 +337,196 @@
 // ═══════════════════════════════════════════════════════════════
 //  SCHEDULE DATA — Update this section each month
 //  Format: "YYYY-MM-DD": [ { name, specialty, badge? }, ... ]
-//  badge options: "telehealth" | null
+//  badge options: "telehealth" | "skin" | "or" | null
+//  ortho: true  →  green accent (Salina Ortho providers)
 // ═══════════════════════════════════════════════════════════════
 const SCHEDULE = {
-  "2026-12-01": [
-        {
-            "name": "Dr. Davis",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Janif",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-02": [
-        {
-            "name": "Dr. Davis",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Gabel",
-            "specialty": "Specialty Surgery"
-        },
-        {
-            "name": "Dr. Hinze",
-            "specialty": "Podiatry"
-        },
-        {
-            "name": "Claire Leis, RDN",
-            "specialty": "Dietitian",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-03": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Haeri",
-            "specialty": "Maternal Fetal Medicine",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Kanade",
-            "specialty": "Nephrology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Angie Witman, LCP",
-            "specialty": "Counseling Services"
-        }
-    ],
-  "2026-12-04": [
-        {
-            "name": "Dr. Clifford",
-            "specialty": "Ophthalmology"
-        },
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-05": [
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        }
-    ],
-  "2026-12-07": [
-        {
-            "name": "Dr. Clifford",
-            "specialty": "Ophthalmology"
-        },
-        {
-            "name": "Dr. Crawley",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Christy Jones, APRN",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Angie Witman, LCP",
-            "specialty": "Counseling Services"
-        }
-    ],
-  "2026-12-08": [
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Pack",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-09": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Gabel",
-            "specialty": "Specialty Surgery"
-        },
-        {
-            "name": "Dr. George",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology"
-        },
-        {
-            "name": "Dr. Pack",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Nicole Chasnow, PA-C",
-            "specialty": "Spinal Surgery"
-        },
-        {
-            "name": "Claire Leis, RDN",
-            "specialty": "Dietitian",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-10": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Eby",
-            "specialty": "Spinal Surgery"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology"
-        },
-        {
-            "name": "Dr. Korman",
-            "specialty": "Rheumatology"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Lopez",
-            "specialty": "Urology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Pack",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Angie Witman, LCP",
-            "specialty": "Counseling Services"
-        }
-    ],
-  "2026-12-11": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Hinze",
-            "specialty": "Podiatry"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-14": [
-        {
-            "name": "Dr. Crawley",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Dr. Dassouki",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Mary Jo Gubitoso, APRN",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Angie Witman, LCP",
-            "specialty": "Counseling Services"
-        }
-    ],
-  "2026-12-15": [
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-16": [
-        {
-            "name": "Dr. Davis",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Gabel",
-            "specialty": "Specialty Surgery"
-        },
-        {
-            "name": "Heartland Dermatology",
-            "specialty": "Dermatology"
-        },
-        {
-            "name": "Dr. Hinze",
-            "specialty": "Podiatry"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Claire Leis, RDN",
-            "specialty": "Dietitian"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-17": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Haeri",
-            "specialty": "Maternal Fetal Medicine",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Samavedi",
-            "specialty": "Urology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Tilden",
-            "specialty": "Endocrinology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Angie Witman, LCP",
-            "specialty": "Counseling Services"
-        }
-    ],
-  "2026-12-18": [
-        {
-            "name": "Dr. Clifford",
-            "specialty": "Ophthalmology"
-        },
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Kanade",
-            "specialty": "Nephrology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Start",
-            "specialty": "Sleep Medicine",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-21": [
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Nitka",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-22": [
-        {
-            "name": "Dr. Al-Halawani",
-            "specialty": "Pulmonology"
-        },
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Nitka",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-23": [
-        {
-            "name": "Dr. Gabel",
-            "specialty": "Specialty Surgery"
-        },
-        {
-            "name": "Dr. George",
-            "specialty": "Oncology / Hematology"
-        },
-        {
-            "name": "Dr. Nitka",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-24": [
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-28": [
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Smairat",
-            "specialty": "Cardiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-29": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Fitzpatrick",
-            "specialty": "ENT"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Dr. Pack",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-30": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Hinze",
-            "specialty": "Podiatry"
-        },
-        {
-            "name": "Dr. Hoontrakoon",
-            "specialty": "Allergy / Immunology",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Dr. Pack",
-            "specialty": "Neurology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2026-12-31": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        },
-        {
-            "name": "Dr. Larson",
-            "specialty": "Audiology"
-        },
-        {
-            "name": "Sasha Edwards, APRN",
-            "specialty": "Psychiatry",
-            "badge": "telehealth"
-        },
-        {
-            "name": "Amber Withington, APRN",
-            "specialty": "Oncology / Hematology"
-        }
-    ],
-  "2027-01-01": [
-        {
-            "name": "Dr. Deibert",
-            "specialty": "Ophthalmology \u2013 Retinal Specialist"
-        }
-    ],
+
+  // ── JANUARY 2027 (Jan 1 and weekends: no clinic) ──
+  "2027-01-04": [
+    { name: "Dr. Crawley", specialty: "Cardiology" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Nitka", specialty: "Neurology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Christy Jones, APRN", specialty: "Cardiology" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-05": [
+    { name: "Dr. Fitzpatrick", specialty: "ENT" },
+    { name: "Dr. Janif", specialty: "Cardiology" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Nitka", specialty: "Neurology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-06": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. George", specialty: "Oncology / Hematology" },
+    { name: "Dr. Hinze", specialty: "Podiatry" },
+    { name: "Dr. Nitka", specialty: "Neurology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Claire Leis, RDN", specialty: "Dietitian", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-07": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Haeri", specialty: "Maternal Fetal Medicine", badge: "telehealth" },
+    { name: "Dr. Kanade", specialty: "Nephrology", badge: "telehealth" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+    { name: "Angie Witman, LCP", specialty: "Counseling Services" },
+  ],
+  "2027-01-08": [
+    { name: "Dr. Clifford", specialty: "Ophthalmology" },
+    { name: "Dr. Hinze", specialty: "Podiatry" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-11": [
+    { name: "Dr. Crawley", specialty: "Cardiology" },
+    { name: "Dr. Dassouki", specialty: "Cardiology" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Mary Jo Gubitoso, APRN", specialty: "Cardiology" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-12": [
+    { name: "Dr. Al-Halawani", specialty: "Pulmonology" },
+    { name: "Dr. Fitzpatrick", specialty: "ENT" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Rader", specialty: "Oncology / Hematology" },
+    { name: "Dr. Sears", specialty: "Orthopedics" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-13": [
+    { name: "Dr. Davis", specialty: "Neurology" },
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Gabel", specialty: "Specialty Surgery" },
+    { name: "Nicole Chasnow, PA-C", specialty: "Spinal Surgery", badge: "telehealth" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Claire Leis, RDN", specialty: "Dietitian", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-14": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Lopez", specialty: "Urology", badge: "telehealth" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+    { name: "Angie Witman, LCP", specialty: "Counseling Services" },
+  ],
+  "2027-01-15": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Kanade", specialty: "Nephrology", badge: "telehealth" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Start", specialty: "Sleep Medicine", badge: "telehealth" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-18": [
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Smith", specialty: "Urology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-19": [
+    { name: "Dr. Fitzpatrick", specialty: "ENT" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. O'Dea", specialty: "Oncology / Hematology" },
+    { name: "Dr. Pack", specialty: "Neurology" },
+    { name: "Dr. Smith", specialty: "Urology" },
+    { name: "Dr. Tangel", specialty: "Pulmonology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-20": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Gabel", specialty: "Specialty Surgery" },
+    { name: "Dr. George", specialty: "Oncology / Hematology" },
+    { name: "Dr. Hinze", specialty: "Podiatry" },
+    { name: "Dr. Pack", specialty: "Neurology" },
+    { name: "Dr. Smith", specialty: "Urology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Claire Leis, RDN", specialty: "Dietitian" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-21": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Haeri", specialty: "Maternal Fetal Medicine", badge: "telehealth" },
+    { name: "Dr. Hoontrakoon", specialty: "Allergy / Immunology", badge: "telehealth" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Samavedi", specialty: "Urology", badge: "telehealth" },
+    { name: "Dr. Smith", specialty: "Urology" },
+    { name: "Dr. Tilden", specialty: "Endocrinology", badge: "telehealth" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+    { name: "Angie Witman, LCP", specialty: "Counseling Services" },
+  ],
+  "2027-01-22": [
+    { name: "Dr. Clifford", specialty: "Ophthalmology" },
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Smith", specialty: "Urology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-25": [
+    { name: "Dr. Hoontrakoon", specialty: "Allergy / Immunology" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Smairat", specialty: "Cardiology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-26": [
+    { name: "Dr. Fitzpatrick", specialty: "ENT" },
+    { name: "Dr. Hoontrakoon", specialty: "Allergy / Immunology" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Dr. Rader", specialty: "Oncology / Hematology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-27": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Eby", specialty: "Spinal Surgery" },
+    { name: "Dr. Gabel", specialty: "Specialty Surgery" },
+    { name: "Dr. Hinze", specialty: "Podiatry" },
+    { name: "Dr. Hoontrakoon", specialty: "Allergy / Immunology" },
+    { name: "Dr. Korman", specialty: "Rheumatology" },
+    { name: "Dr. Leung", specialty: "Vascular Surgery" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Claire Leis, RDN", specialty: "Dietitian", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
+  "2027-01-28": [
+    { name: "Dr. Crawley", specialty: "Cardiology" },
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Heartland Dermatology", specialty: "Dermatology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+    { name: "Angie Witman, LCP", specialty: "Counseling Services" },
+  ],
+  "2027-01-29": [
+    { name: "Dr. Deibert", specialty: "Ophthalmology – Retinal Specialist" },
+    { name: "Dr. Larson", specialty: "Audiology" },
+    { name: "Heartland Dermatology", specialty: "Dermatology" },
+    { name: "Sasha Edwards, APRN", specialty: "Psychiatry", badge: "telehealth" },
+    { name: "Amber Withington, APRN", specialty: "Oncology / Hematology" },
+  ],
 };
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDERING
+// ═══════════════════════════════════════════════════════════════
 
 function pad(n) { return String(n).padStart(2, '0'); }
 
-function dateKey(date) {
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+function getDateKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 }
 
 function formatDate(date) {
@@ -993,44 +537,42 @@ function formatDate(date) {
     dow:   days[date.getDay()],
     month: months[date.getMonth()],
     day:   date.getDate(),
+    year:  date.getFullYear(),
   };
 }
 
 function updateClock() {
-  const el = document.getElementById('clock');
-  if (!el) return;
-  const now = new Date();
+  const now  = new Date();
   let h = now.getHours(), m = now.getMinutes();
   const ampm = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
-  el.textContent = `${h}:${pad(m)} ${ampm}`;
+  document.getElementById('clock').textContent = `${h}:${pad(m)} ${ampm}`;
+}
+
+function badgeHTML(badge) {
+  if (!badge) return '';
+  const labels = { telehealth: 'Telehealth' };
+  return `<span class="card-badge badge-${badge}">${labels[badge]}</span>`;
 }
 
 function fontSizeForCount(n) {
-  if (n <= 2)  return '96px';
-  if (n <= 4)  return '80px';
-  if (n <= 6)  return '66px';
-  if (n <= 8)  return '54px';
+  if (n <= 2) return '96px';
+  if (n <= 4) return '80px';
+  if (n <= 6) return '66px';
+  if (n <= 8) return '54px';
   return '44px';
 }
 
 function render() {
-  const today     = new Date();
-  const fmt       = formatDate(today);
-  const key       = dateKey(today);
-  const providers = SCHEDULE[key] || [];
-  const screen    = document.getElementById('screen');
-  const fontSize  = fontSizeForCount(providers.length);
+  const today    = new Date();
+  const dateKey  = getDateKey();
+  const fmt      = formatDate(today);
+  const providers = SCHEDULE[dateKey] || [];
+
+  const screen = document.getElementById('screen');
 
   const headerHTML = `
     <div class="header">
-      <div class="header-logo-row">
-        <div class="header-wordmark">
-          <span class="header-wordmark-main">Citizens Health</span>
-          <span class="header-wordmark-sub">Colby, Kansas</span>
-        </div>
-      </div>
-      <div class="header-divider"></div>
       <div class="header-label">Providers Seeing Patients Today</div>
       <div class="header-date">${fmt.dow}, ${fmt.month} ${fmt.day}</div>
     </div>
@@ -1044,37 +586,30 @@ function render() {
       <div class="body">
         <div class="no-clinic">
           <div class="no-clinic-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25
-                   2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0
-                   0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121
-                   11.25v7.5"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#075da6" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12h8M12 8v8" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="no-clinic-title">No Clinic Today</div>
-          <div class="no-clinic-sub">No specialty clinic is scheduled for today.</div>
+          <div class="no-clinic-sub">The specialty clinic is not scheduled today. Call us to learn about upcoming appointments.</div>
         </div>
       </div>
     `;
   } else {
-    const cardsHTML = providers.map((p, i) => {
-      const badgeHTML = p.badge === 'telehealth'
-        ? '<span class="card-badge badge-telehealth">Telehealth</span>'
-        : '';
-      return `
-        <div class="provider-card" style="animation-delay:${i * 0.07}s">
-          <div class="card-specialty">${p.specialty}</div>
-          <div class="card-name" style="font-size:${fontSize}">${p.name}</div>
-          ${badgeHTML}
-        </div>
-      `;
-    }).join('');
+    const fontSize = fontSizeForCount(providers.length);
+    const cards = providers.map((p, i) => `
+      <div class="provider-card" style="animation-delay:${i * 0.07}s">
+        <div class="card-specialty">${p.specialty}</div>
+        <div class="card-name" style="font-size:${fontSize}">${p.name}</div>
+        ${badgeHTML(p.badge || null)}
+      </div>
+    `).join('');
 
     bodyHTML = `
       <div class="body">
-        <div class="section-label">Today's Specialty Providers</div>
-        <div class="cards-container">${cardsHTML}</div>
+        <div class="section-label">Today's Providers</div>
+        <div class="cards-container">${cards}</div>
       </div>
     `;
   }
@@ -1086,17 +621,20 @@ function render() {
         <span class="footer-call-number">(785) 460-1223</span>
       </div>
     </div>
+  `;
+
+  const clockHTML = `
     <div class="clock-strip">
       <span class="clock-time" id="clock">--:-- --</span>
     </div>
   `;
 
-  screen.innerHTML = headerHTML + bodyHTML + footerHTML;
+  screen.innerHTML = headerHTML + bodyHTML + footerHTML + clockHTML;
 
   updateClock();
   setInterval(updateClock, 30000);
 
-  // Refresh at midnight
+  // Refresh at midnight for next day's schedule
   const now = new Date();
   const msUntilMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0, 0, 5).getTime() - now.getTime();
   setTimeout(() => { location.reload(); }, msUntilMidnight);
